@@ -1,4 +1,4 @@
-// Copies built effects into an app's repo:  node fx-kit/tools/vendor.mjs <packages/fx> [name...]
+// Copies built effects into an app's repo:  node tools/vendor.mjs <packages/fx> [name...]
 // With no names, only the kit. The catalogue lists every effect found there.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";

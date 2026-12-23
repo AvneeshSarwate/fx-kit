@@ -1,5 +1,5 @@
-// The editors of some built effects on one page, as fx-kit/.shots/sheet.png:
-//   python3 fx-kit/tools/slot.py browser 1 -- node fx-kit/tools/sheet.mjs <name...>
+// The editors of some built effects on one page, as .shots/sheet.png:
+//   python3 tools/slot.py browser 1 -- node tools/sheet.mjs <name...>
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";

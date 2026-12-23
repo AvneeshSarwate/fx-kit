@@ -1,4 +1,4 @@
-// The built effects to try by ear:  node fx-kit/tools/serve.mjs [port]
+// The built effects to try by ear:  node tools/serve.mjs [port]
 import { createServer } from "node:http";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, resolve } from "node:path";

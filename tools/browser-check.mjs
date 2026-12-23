@@ -1,6 +1,6 @@
-// An effect in real Chrome:  python3 fx-kit/tools/slot.py browser 1 -- node fx-kit/tools/browser-check.mjs <name>
+// An effect in real Chrome:  python3 tools/slot.py browser 1 -- node tools/browser-check.mjs <name>
 // Plays through it (muted), drags and types into every control, loads each
-// preset, and leaves pictures in fx-kit/.shots/.
+// preset, and leaves pictures in .shots/.
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

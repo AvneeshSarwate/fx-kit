@@ -1,4 +1,4 @@
-// Runs a built effect in Node and looks for trouble:  node fx-kit/tools/check.mjs <name>
+// Runs a built effect in Node and looks for trouble:  node tools/check.mjs <name>
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

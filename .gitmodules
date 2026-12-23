@@ -1,0 +1,110 @@
+[submodule "upstream/airwin2rack"]
+	path = upstream/airwin2rack
+	url = https://github.com/baconpaul/airwin2rack.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/chow-matrix"]
+	path = upstream/chow-matrix
+	url = https://github.com/Chowdhury-DSP/ChowMatrix.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/chow-phaser"]
+	path = upstream/chow-phaser
+	url = https://github.com/jatinchowdhury18/ChowPhaser.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/chow-tape"]
+	path = upstream/chow-tape
+	url = https://github.com/jatinchowdhury18/AnalogTapeModel.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/cloudseed-core"]
+	path = upstream/cloudseed-core
+	url = https://github.com/GhostNoteAudio/CloudSeedCore.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/ctagdrc"]
+	path = upstream/ctagdrc
+	url = https://github.com/p-hlp/CTAGDRC.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/dragonfly-reverb"]
+	path = upstream/dragonfly-reverb
+	url = https://github.com/michaelwillis/dragonfly-reverb.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/ensemble-chorus"]
+	path = upstream/ensemble-chorus
+	url = https://github.com/jpcima/ensemble-chorus.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/eqp-wdf-1a"]
+	path = upstream/eqp-wdf-1a
+	url = https://github.com/ABSounds/EQP-WDF-1A.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/guitarix"]
+	path = upstream/guitarix
+	url = https://github.com/brummer10/guitarix.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/kr106"]
+	path = upstream/kr106
+	url = https://github.com/kayrockscreenprinting/ultramaster_kr106.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/mda-lv2"]
+	path = upstream/mda-lv2
+	url = https://github.com/mod-audio/mda-lv2.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/saike-jsfx"]
+	path = upstream/saike-jsfx
+	url = https://github.com/JoepVanlier/JSFX.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/setbfree"]
+	path = upstream/setbfree
+	url = https://github.com/pantherb/setBfree.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/squeezer"]
+	path = upstream/squeezer
+	url = https://github.com/mzuther/Squeezer.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/sst-effects"]
+	path = upstream/sst-effects
+	url = https://github.com/surge-synthesizer/sst-effects.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/surge"]
+	path = upstream/surge
+	url = https://github.com/surge-synthesizer/surge.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/valley-rack"]
+	path = upstream/valley-rack
+	url = https://github.com/ValleyAudio/ValleyRackFree.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/lib/sst/sst-basic-blocks"]
+	path = upstream/lib/sst/sst-basic-blocks
+	url = https://github.com/surge-synthesizer/sst-basic-blocks.git
+	shallow = true
+	ignore = dirty
+[submodule "upstream/lib/sst/sst-filters"]
+	path = upstream/lib/sst/sst-filters
+	url = https://github.com/surge-synthesizer/sst-filters
+	shallow = true
+	ignore = dirty
+[submodule "upstream/lib/simde"]
+	path = upstream/lib/simde
+	url = https://github.com/simd-everywhere/simde
+	shallow = true
+	ignore = dirty
+[submodule "upstream/lib/fmt"]
+	path = upstream/lib/fmt
+	url = https://github.com/fmtlib/fmt.git
+	shallow = true
+	ignore = dirty

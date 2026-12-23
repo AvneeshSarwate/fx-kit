@@ -1,8 +1,9 @@
 # fx-kit
 
-What the browser ports of audio effects share, so that a port is only its DSP,
+Open-source audio effects as WebAssembly AudioWorklets with editors, and what
+the ports share, so that each is only its DSP,
 a table of parameters, and a layout. No bundler, no framework, no per-port npm
-packages. `mda-lv2/browser/dub-delay` is the smallest complete example.
+packages. `effects/dub-delay` is the smallest complete example.
 
 - `kit/` is shipped once beside the effects: `FxNode` (the audio node), its
   worklet, the worker that builds instances off the audio thread, and the
@@ -12,21 +13,46 @@ packages. `mda-lv2/browser/dub-delay` is the smallest complete example.
   `tools/check.mjs` is the check in Node, `tools/browser-check.mjs` the one in
   Chrome; `tools/serve.mjs` serves a page to try the effects by ear.
 
+- `effects/<name>/` are the ports; `effects/_*` is code some of them share.
+- `upstream/` holds the original projects as submodules, never edited. Clone
+  without them and fetch what you build:
+  `git submodule update --init upstream/chow-tape` (`upstream/surge` is large).
+
+Each effect keeps its original's licence (`license` in its config, copied into
+its package). As most are GPL-3.0, so is the whole.
+
+    node tools/build.mjs tape           # or several names, or all
+    node tools/serve.mjs                # try them on a page
+    node tools/vendor.mjs ../../avTools/packages/fx tape
+
+## Updating an effect from its original
+
+`fx.config.mjs` says which files a port was made from (`basedOn`) and at which
+commit (`portedFrom`). Some are compiled as they are (`sources`, `include` and
+`#include`s under `upstream/`); the rest was copied and changed, or rewritten.
+
+1. In `upstream/<repo>`: `git fetch --unshallow` (once), then check out the new commit.
+2. `git diff <portedFrom> HEAD -- <basedOn...>`. Nothing there: only the pin moves.
+3. Carry what changed into the copied code. New parameters go in `def.js` and
+   `editor.js`. The effect's README lists what differs on purpose; keep that.
+   Rerun a `make-data` or `generate` script where there is one.
+4. Set `portedFrom` in every effect of that repo, rebuild them, run both checks, vendor, and
+   commit the submodule with the change.
+
 ## A port
 
-A folder `<repo>/browser/<effect>/` (kebab-case name, the same as DEF.name) on
-the branch `browser-audio-worklet`:
+A folder `effects/<name>/` (kebab-case, the same as DEF.name):
 
 | file | |
 |---|---|
 | `<effect>.cpp` | a class as described at the top of `fx_api.hpp`, and `FX_EXPORT(Class);` |
 | `def.js` | `DEF`, `PRESETS`, and if used `METERS` (names) and `encodeData` |
 | `editor.js` | `export const register<Name>Editor = () => defineFxEditor("<effect>-editor", {...})` |
-| `fx.config.mjs` | `sources`, `license` (path), `upstream`, `upstreamCommit`; optional `include`, `define`, `flags`, `cxxflags`, `ldflags`, `std`, `cStd`, `files`, `initialMemory` |
+| `fx.config.mjs` | `sources`, `license` (path), `upstream` (its folder), `portedFrom`, `basedOn`; optional `libs` (from `upstream/lib`), `include`, `define`, `flags`, `cxxflags`, `ldflags`, `std`, `cStd`, `files`, `initialMemory` |
 | `README.md` | what it is, credit, licence, and how it differs from the original |
 
-    node fx-kit/tools/build.mjs <repo>/browser/<effect>
-    python3 fx-kit/tools/slot.py browser 1 -- node fx-kit/tools/browser-check.mjs <effect>
+    node tools/build.mjs <name>
+    python3 tools/slot.py browser 1 -- node tools/browser-check.mjs <name>
 
 ### The DSP
 
