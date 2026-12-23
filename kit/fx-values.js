@@ -57,10 +57,11 @@ export function textOf(p, value) {
 
 /** What a person typed, as a value, or null if it makes no sense. */
 export function parseTyped(p, text) {
-  const t = text.trim().toLowerCase().replaceAll(",", ".");
-  for (const [value, name] of Object.entries(p.labels ?? {})) if (name.toLowerCase() === t) return Number(value);
+  const named = text.trim().toLowerCase();
+  const t = named.replaceAll(",", ".");
+  for (const [value, name] of Object.entries(p.labels ?? {})) if (name.toLowerCase() === named) return Number(value);
   if (p.choices) {
-    const at = p.choices.findIndex((name) => name.toLowerCase() === t);
+    const at = p.choices.findIndex((name) => name.toLowerCase() === named);
     if (at >= 0) return at;
   }
   const match = /^([+-]?(?:\d+\.?\d*|\.\d+))\s*([^\d]*)$/.exec(t);
