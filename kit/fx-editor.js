@@ -23,7 +23,7 @@ export function el(spec, props = {}, ...children) {
     else if (key === "style") node.style.cssText = value;
     else node[key] = value;
   }
-  node.append(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+  node.append(...children.flat(Infinity).filter((child) => child !== null && child !== undefined && child !== false));
   return node;
 }
 
@@ -476,6 +476,7 @@ class Ui {
     return el("span.space");
   }
 
+  /** Takes the options off the end of a layout call's children (el flattens the rest). */
   options(children) {
     const last = children.at(-1);
     return last && typeof last === "object" && !(last instanceof Node) && !Array.isArray(last) ? children.pop() : {};

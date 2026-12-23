@@ -64,7 +64,8 @@ export function parseTyped(p, text) {
     const at = p.choices.findIndex((name) => name.toLowerCase() === named);
     if (at >= 0) return at;
   }
-  const match = /^([+-]?(?:\d+\.?\d*|\.\d+))\s*([^\d]*)$/.exec(t);
+  // "4:1" is 4, whatever the unit.
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+))\s*([^\d]*)$/.exec(t.replace(/\s*:\s*1$/, ""));
   if (!match) return null;
   let n = Number(match[1]);
   const unit = match[2].trim();

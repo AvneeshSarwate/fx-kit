@@ -21,7 +21,7 @@ await page.evaluate(async (names) => {
     document.body.append(editor);
   }
 }, process.argv.slice(2));
-await page.waitForTimeout(400);
+await page.waitForTimeout(600);
 await page.screenshot({ path: `${kit}/.shots/sheet.png`, fullPage: true });
 await browser.close();
 server.close();
