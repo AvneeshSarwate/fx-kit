@@ -433,6 +433,8 @@ class Ui {
       width: 8 * at.length + 2,
       height,
       draw: (c, { width, height: h, meters, accent }) => {
+        // Nothing has been measured until the effect runs.
+        if (!this.measured) return;
         at.forEach((i, k) => {
           const f = Math.min(1, Math.max(0, down ? Math.abs(meters[i]) / (max - min) : (meters[i] - min) / (max - min)));
           c.fillStyle = !down && meters[i] > 0 ? "#FF5B4A" : accent;
@@ -584,6 +586,7 @@ export function defineFxEditor(tag, spec) {
     set meters(values) {
       const ui = this.#ui;
       ui.meters = values;
+      ui.measured = true;
       ui.metersMoved = true;
       ui.frame ||= requestAnimationFrame(() => ui.redraw());
     }

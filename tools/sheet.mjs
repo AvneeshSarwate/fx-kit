@@ -10,6 +10,7 @@ const browser = await chromium.launch({ executablePath: "/Applications/Google Ch
 const page = await browser.newPage({ viewport: { width: 1300, height: 800 } });
 page.on("pageerror", (e) => console.log(String(e)));
 await page.goto(`http://127.0.0.1:${server.address().port}/?fx=${process.argv[2]}`);
+await page.waitForFunction("window.demoReady");
 await page.evaluate(async (names) => {
   document.body.replaceChildren();
   for (const name of names) {
