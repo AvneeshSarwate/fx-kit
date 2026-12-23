@@ -48,6 +48,8 @@ the branch `browser-audio-worklet`:
   software and very slow; do not use it.
 - Smooth what clicks (`fx::Smooth`), if the original does not.
 - `reset` must leave silence and settled smoothers.
+- An effect with `sidechain: true` has a switch `external` (0 by default), which
+  the host turns on when something is connected.
 - Structured state (a graph, say) goes as bytes: `encodeData(data)` in def.js
   makes a Uint8Array, `message` in C++ reads it. The editor holds it as
   `ui.data`, starts from `initialData`, and changes it with `ui.editData`.
