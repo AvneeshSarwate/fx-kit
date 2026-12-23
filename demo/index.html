@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>fx</title>
+<style>body{background:#0E0E0E;color:#CCC;font:13px system-ui;margin:16px} nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px} a{color:#FFA53A} .bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}</style></head>
+<body><nav id="nav"></nav>
+<div class="bar"><button id="start">Start</button> <label>Source <select id="source"><option value="drums">drums</option><option value="chord">chord</option><option value="noise">noise bursts</option><option value="file">file…</option></select></label>
+<input type="file" id="file" accept="audio/*" hidden> <label><input type="checkbox" id="bypass"> bypass</label> <label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.6"></label> <span id="note"></span></div>
+<div id="place"></div>
+<script type="module">
+import { FxNode } from "/kit/fx-node.js";
+const names = await (await fetch("/list")).json();
+const name = new URLSearchParams(location.search).get("fx") ?? names[0];
+for (const n of names) { const a = document.createElement("a"); a.href = `?fx=${n}`; a.textContent = n; nav.append(a); }
+const effect = await import(`/${name}/index.js`);
+const Editor = Object.entries(effect).find(([k]) => /^register.*Editor$/.test(k))[1]();
+const editor = new Editor();
+place.append(editor);
+const $ = (id) => document.getElementById(id);
+let context, fx, source, volume;
+
+function render(kind) {
+  const rate = context.sampleRate, buffer = context.createBuffer(2, rate * 4, rate), out = [0, 1].map((c) => buffer.getChannelData(c));
+  const put = (at, length, f) => { for (let i = 0; i < length * rate && at * rate + i < out[0].length; i += 1) { const v = f(i / rate); out[0][(at * rate + i) | 0] += v; out[1][(at * rate + i) | 0] += v; } };
+  if (kind === "noise") for (let b = 0; b < 4; b += 1) put(b, 0.15, (t) => 0.5 * (Math.random() * 2 - 1) * Math.exp(-25 * t));
+  if (kind === "chord") for (let b = 0; b < 2; b += 1) for (const [i, hz] of [130.8, 164.8, 196, 246.9].entries()) put(b * 2 + i * 0.03, 1.6, (t) => { let v = 0; for (let h = 1; h < 12; h += 1) v += Math.sin(2 * Math.PI * hz * h * t) / h / (1 + h * t); return 0.09 * v * Math.exp(-1.5 * t); });
+  if (kind === "drums") for (let b = 0; b < 8; b += 1) {
+    if (b % 2 === 0) put(b / 2, 0.35, (t) => 0.8 * Math.sin(2 * Math.PI * (48 * t + 6 * (1 - Math.exp(-30 * t)))) * Math.exp(-9 * t));
+    else put(b / 2, 0.2, (t) => (0.35 * (Math.random() * 2 - 1) + 0.3 * Math.sin(2 * Math.PI * 190 * t)) * Math.exp(-18 * t));
+    for (const q of [0, 0.25]) put(b / 2 + q, 0.05, (t) => 0.15 * (Math.random() * 2 - 1) * Math.exp(-90 * t));
+  }
+  return buffer;
+}
+function play(buffer) { source?.stop(); source = context.createBufferSource(); source.buffer = buffer; source.loop = true; source.connect(fx.input); source.start(); }
+async function begin() {
+  if (context) return;
+  context = new AudioContext({ latencyHint: "interactive" });
+  fx = await FxNode.create(context, effect, { state: editor.getState(), tempo: 120, bypass: $("bypass").checked });
+  volume = context.createGain(); volume.gain.value = Number($("volume").value);
+  fx.connect(volume); volume.connect(context.destination);
+  fx.onMeters((m) => { editor.meters = m; });
+  play(render($("source").value));
+  $("start").textContent = "Playing"; $("note").textContent = `${context.sampleRate} Hz, latency ${fx.latency}`;
+  window.demo = { context, fx, volume, editor };
+}
+$("start").onclick = begin;
+$("source").onchange = () => ($("source").value === "file" ? $("file").click() : context && play(render($("source").value)));
+$("file").onchange = async () => { await begin(); play(await context.decodeAudioData(await $("file").files[0].arrayBuffer())); };
+$("bypass").onchange = () => fx?.setBypass($("bypass").checked);
+$("volume").oninput = () => volume && (volume.gain.value = Number($("volume").value));
+editor.addEventListener("parameters-change", (e) => fx?.setParameters(e.detail.changes));
+editor.addEventListener("data-change", (e) => fx?.setData(e.detail.data));
+editor.addEventListener("preset-change", (e) => fx?.loadState(e.detail.state));
+window.demoReady = true; window.demoEditor = editor;
+</script></body></html>
