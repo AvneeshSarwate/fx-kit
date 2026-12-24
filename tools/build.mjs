@@ -143,7 +143,9 @@ export declare const ${register}: () => { new (): FxEditorElement };
 `);
 if (!/export (const|\{[^}]*)\s*METERS/.test(readFileSync(`${dir}/def.js`, "utf8"))) writeFileSync(`${out}/index.js`, `${readFileSync(`${out}/index.js`, "utf8")}export const METERS = [];\n`);
 const git = (at, ...args) => execFileSync("git", ["-C", at, ...args], { encoding: "utf8" }).trim();
-writeFileSync(`${out}/build.json`, `${JSON.stringify({ name, upstream: git(upstream, "remote", "get-url", "origin"), upstreamCommit: git(upstream, "rev-parse", "HEAD"), license: DEF.license }, null, 2)}\n`);
+const origin = (at) => ({ upstream: git(at, "remote", "get-url", "origin").replace(/\.git$/, ""), upstreamCommit: git(at, "rev-parse", "HEAD") });
+const libs = (config.libs ?? []).map((lib) => origin(`${kit}/upstream/lib/${lib}`));
+writeFileSync(`${out}/build.json`, `${JSON.stringify({ name, ...origin(upstream), basedOn: config.basedOn, libs, license: DEF.license }, null, 2)}\n`);
 
 const used = Number(execFileSync("du", ["-sk", work], { encoding: "utf8" }).split("\t")[0]) / 1024;
 console.log(`${name}: ${compiled} of ${objects.length} compiled in ${((Date.now() - began) / 1000).toFixed(1)} s; ${(statSync(`${out}/${name}.wasm`).size / 1024).toFixed(0)} KB of Wasm; ${used.toFixed(0)} MB of objects`);
